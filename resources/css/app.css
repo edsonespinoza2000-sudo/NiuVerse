@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-niu-purple: #6B21A8;
+  --color-niu-green: #10B981;
+  --font-display: "Sora", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+[x-cloak] {
+  display: none !important;
+}
