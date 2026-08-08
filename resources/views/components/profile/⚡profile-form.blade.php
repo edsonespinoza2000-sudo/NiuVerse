@@ -59,9 +59,9 @@ new class extends Component
         $data = $this->only(['name', 'username', 'email', 'bio']);
 
         if ($this->avatar) {
-            $uploaded = cloudinary()->upload($this->avatar->getRealPath(), ['folder' => 'niuverse/avatars']);
-            $data['avatar_url'] = $uploaded->getSecurePath();
-            $data['avatar_public_id'] = $uploaded->getPublicId();
+            $result = app(\App\Support\CloudinaryUploader::class)->upload($this->avatar, 'niuverse/avatars');
+            $data['avatar_url'] = $result['url'];
+            $data['avatar_public_id'] = $result['public_id'];
         }
 
         $user->update($data);

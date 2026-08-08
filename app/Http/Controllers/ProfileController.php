@@ -25,12 +25,12 @@ class ProfileController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('avatar')) {
-            // Subida a Cloudinary — se detalla en la sección de Livewire
-            $uploaded = cloudinary()->upload($request->file('avatar')->getRealPath(), [
-                'folder' => 'niuverse/avatars',
-            ]);
-            $data['avatar_url'] = $uploaded->getSecurePath();
-            $data['avatar_public_id'] = $uploaded->getPublicId();
+            if ($user->avatar_public_id) {
+                app(\App\Support\CloudinaryUploader::class)->destroy($user->avatar_public_id);
+            }
+            $result = app(\App\Support\CloudinaryUploader::class)->upload($request->file('avatar'), 'niuverse/avatars');
+            $data['avatar_url'] = $result['url'];
+            $data['avatar_public_id'] = $result['public_id'];
         }
 
         $user->update($data);

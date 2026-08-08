@@ -15,21 +15,22 @@
         </div>
 
         <section>
-            <h2 class="font-display font-700 text-lg text-slate-800 mb-3">Mis denuncias</h2>
-            
-            {{-- En la práctica, esta sección normalmente solo lista tus denuncias enviadas; --}}
-            {{-- el formulario de arriba se invoca desde el post/comentario específico que quieras reportar. --}}
+            <h2 class="font-display font-700 text-lg text-slate-800 mb-2">Denuncias</h2>
+            <p class="text-sm text-slate-500">
+                Revisa el estado de tus denuncias enviadas en
+                <a href="{{ route('reports.mine') }}" class="text-niu-purple underline">esta sección</a>.
+            </p>
         </section>
 
         <section class="border-t border-slate-100 pt-6">
+            <h2 class="font-display font-700 text-lg text-red-600 mb-2">Eliminar cuenta</h2>
             <form method="POST" action="{{ route('profile.destroy') }}"
-                  onsubmit="return confirm('¿Seguro que deseas eliminar tu cuenta?')">
+                  onsubmit="return confirm('¿Seguro que deseas eliminar tu cuenta?')" class="flex items-center gap-2">
                 @csrf
                 @method('DELETE')
-                <label class="block text-sm text-slate-600 mb-2">Confirma tu contraseña para eliminar tu cuenta:</label>
-                <input type="password" name="password" required
+                <input type="password" name="password" placeholder="Confirma tu contraseña" required
                     class="rounded-lg border-slate-300 text-sm focus:border-red-500 focus:ring-red-500">
-                <button type="submit" class="ml-2 px-4 py-2 text-sm font-semibold rounded-lg bg-red-600 text-white hover:bg-red-700">
+                <button type="submit" class="px-4 py-2 text-sm font-semibold rounded-lg bg-red-600 text-white hover:bg-red-700">
                     Eliminar cuenta
                 </button>
             </form>

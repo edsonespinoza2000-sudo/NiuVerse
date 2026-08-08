@@ -21,6 +21,12 @@
                        class="px-3 py-2 rounded-md text-sm font-medium text-purple-100 hover:text-white hover:bg-white/10 transition">
                         Colecciones
                     </a>
+                    @if (auth()->user()->isAdmin())
+                        <a href="{{ route('admin.users.index') }}"
+                           class="px-3 py-2 rounded-md text-sm font-medium text-niu-green hover:text-white hover:bg-white/10 transition">
+                            Admin
+                        </a>
+                    @endif
                     <form method="POST" action="{{ route('logout') }}" class="ml-2">
                         @csrf
                         <button type="submit"
@@ -57,6 +63,9 @@
             @auth
                 <a href="{{ route('profile.show') }}" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-white/10">Perfil</a>
                 <a href="{{ route('collections.index') }}" class="px-3 py-2 rounded-md text-sm font-medium text-white hover:bg-white/10">Colecciones</a>
+                @if (auth()->user()->isAdmin())
+                    <a href="{{ route('admin.users.index') }}" class="px-3 py-2 rounded-md text-sm font-medium text-niu-green hover:bg-white/10">Admin</a>
+                @endif
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="w-full text-left px-3 py-2 rounded-md text-sm font-semibold bg-niu-green text-white mt-1">

@@ -66,6 +66,30 @@
             </form>
         @endauth
 
+        {{-- Añadir a colección --}}
+        @auth
+            @if (auth()->user()->collections->isNotEmpty())
+                <details class="text-sm">
+                    <summary class="cursor-pointer text-niu-purple font-medium">Añadir a colección</summary>
+                    <div class="mt-2 flex flex-wrap gap-2">
+                        @foreach (auth()->user()->collections as $collection)
+                            <form action="{{ route('collections.posts.add', [$collection, $post]) }}" method="POST">
+                                @csrf
+                                <button type="submit"
+                                    class="px-3 py-1 text-xs rounded-full bg-niu-purple/10 text-niu-purple hover:bg-niu-purple hover:text-white transition">
+                                    {{ $collection->name }}
+                                </button>
+                            </form>
+                        @endforeach
+                    </div>
+                </details>
+            @else
+                <p class="text-xs text-slate-400">
+                    <a href="{{ route('collections.create') }}" class="text-niu-purple underline">Crea una colección</a> para guardar publicaciones.
+                </p>
+            @endif
+        @endauth
+
         {{-- Denunciar --}}
         @auth
             <details class="text-sm">
@@ -96,7 +120,6 @@
                             {{ $comment->body }}
                         </p>
 
-                        {{-- Respuestas --}}
                         @foreach ($comment->replies as $reply)
                             <div class="ml-6 mt-2 pl-3 border-l-2 border-slate-100">
                                 <p class="text-sm text-slate-700">

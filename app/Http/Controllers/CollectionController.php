@@ -15,6 +15,11 @@ class CollectionController extends Controller
         return view('collections.index', compact('collections'));
     }
 
+    public function create()
+    {
+        return view('collections.create');
+    }
+
     public function store(StoreCollectionRequest $request)
     {
         $collection = $request->user()->collections()->create($request->validated());
@@ -25,6 +30,12 @@ class CollectionController extends Controller
     {
         $collection->load('posts.images');
         return view('collections.show', compact('collection'));
+    }
+
+    public function edit(Collection $collection)
+    {
+        $this->authorize('update', $collection);
+        return view('collections.edit', compact('collection'));
     }
 
     public function update(StoreCollectionRequest $request, Collection $collection)

@@ -42,10 +42,10 @@ class PostController extends Controller
         ]);
 
         foreach ($request->file('images', []) as $index => $image) {
-            $uploaded = cloudinary()->upload($image->getRealPath(), ['folder' => 'niuverse/posts']);
+            $result = app(\App\Support\CloudinaryUploader::class)->upload($image, 'niuverse/posts');
             $post->images()->create([
-                'image_url' => $uploaded->getSecurePath(),
-                'cloudinary_public_id' => $uploaded->getPublicId(),
+                'image_url' => $result['url'],
+                'cloudinary_public_id' => $result['public_id'],
                 'order' => $index,
             ]);
         }

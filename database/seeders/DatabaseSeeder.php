@@ -2,24 +2,28 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
+use App\Models\Tag;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
         User::factory()->create([
-            'role' => 'admin',
+            'name' => 'Admin NiuVerse',
+            'username' => 'admin',
             'email' => 'admin@niuverse.test',
+            'role' => 'admin',
+            'password' => bcrypt('password'),
         ]);
+
+        collect(['Fantasía', 'Retrato', 'Paisaje', 'Cómic', 'Abstracto'])
+            ->each(fn ($name) => Category::create(['name' => $name, 'slug' => Str::slug($name)]));
+
+        collect(['digital', 'tradicional', 'lineart', 'color', 'sketch'])
+            ->each(fn ($name) => Tag::create(['name' => $name, 'slug' => Str::slug($name)]));
     }
 }

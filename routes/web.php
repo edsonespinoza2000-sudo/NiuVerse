@@ -16,7 +16,6 @@ use Illuminate\Support\Facades\Route;
 
 // ---------- Público (visitante) ----------
 Route::get('/', [PostController::class, 'index'])->name('home');
-Route::get('/posts/{post:slug}', [PostController::class, 'show'])->name('posts.show');
 
 Route::view('/terminos', 'legal.terms')->name('legal.terms');
 Route::view('/privacidad', 'legal.privacy')->name('legal.privacy');
@@ -40,6 +39,7 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
+    
     Route::get('/posts/create', [PostController::class, 'create'])->name('posts.create');
     Route::post('/posts', [PostController::class, 'store'])->name('posts.store');
     Route::get('/posts/{post:slug}/edit', [PostController::class, 'edit'])->name('posts.edit');
@@ -52,8 +52,10 @@ Route::middleware(['auth', 'role:user'])->group(function () {
 
     Route::post('/posts/{post}/reaction', [ReactionController::class, 'toggle'])->name('reactions.toggle');
 
+    Route::get('/collections/create', [CollectionController::class, 'create'])->name('collections.create');
     Route::get('/collections', [CollectionController::class, 'index'])->name('collections.index');
     Route::post('/collections', [CollectionController::class, 'store'])->name('collections.store');
+    Route::get('/collections/{collection}/edit', [CollectionController::class, 'edit'])->name('collections.edit');
     Route::get('/collections/{collection}', [CollectionController::class, 'show'])->name('collections.show');
     Route::put('/collections/{collection}', [CollectionController::class, 'update'])->name('collections.update');
     Route::delete('/collections/{collection}', [CollectionController::class, 'destroy'])->name('collections.destroy');
@@ -63,6 +65,10 @@ Route::middleware(['auth', 'role:user'])->group(function () {
     Route::post('/reports', [ReportController::class, 'store'])->name('reports.store');
     Route::get('/reports/mine', [ReportController::class, 'myReports'])->name('reports.mine');
 });
+
+// ---------- Publicaciones (público, DESPUÉS de /posts/create) ----------
+Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
+Route::get('/posts/{post:slug}', [PostController::class, 'show'])->name('posts.show');
 
 // ---------- Administrador ----------
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
